@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core Surfaces */
+  --bg-canvas: #0D0F14;
+  --bg-outer-desktop: #07090D;
+  --bg-surface: #151922;
+  --bg-surface-elevated: #1C222E;
+  --bg-surface-hover: #232A38;
+  --bg-overlay: rgba(5, 7, 11, 0.72);
+
+  /* Borders */
+  --border-subtle: #242B3A;
+  --border-strong: #333D52;
+
+  /* Typography */
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  /* Brand & Accents */
+  --accent-primary-fill: #A3E635;
+  --accent-primary-hover: #BEF264;
+  --accent-primary-text: #A3E635;
+  --accent-primary-soft: rgba(163, 230, 53, 0.14);
+  --text-on-accent: #0D0F14;
+
+  --accent-secondary: #38BDF8;
+  --accent-secondary-soft: rgba(56, 189, 248, 0.14);
+
+  --accent-teal: #2DD4BF;
+  --accent-teal-soft: rgba(45, 212, 191, 0.14);
+
+  /* Semantic */
+  --semantic-pr: #FACC15;
+  --semantic-pr-soft: rgba(250, 204, 21, 0.14);
+  --semantic-danger: #FB7185;
+  --semantic-danger-soft: rgba(251, 113, 133, 0.14);
+
+  /* Progress Charts (Fix 4) */
+  --chart-stroke: #A3E635;
+  --chart-fill-start: rgba(163, 230, 53, 0.28);
+  --chart-fill-end: rgba(163, 230, 53, 0.0);
+  --chart-grid: #242B3A;
+  --chart-tooltip-bg: #1C222E;
+
+  /* Dumbbell SVG & Plates */
+  --db-rod: #64748B;
+  --db-rod-highlight: #94A3B8;
+  --db-knurl: #334155;
+  --db-collar: #94A3B8;
+  --db-collar-stroke: #475569;
+
+  --plate-2500: #A3E635;
+  --plate-2500-text: #0D0F14;
+  --plate-2000: #38BDF8;
+  --plate-2000-text: #0D0F14;
+  --plate-1500: #FBBF24;
+  --plate-1500-text: #0D0F14;
+  --plate-1250: #FB7185;
+  --plate-1250-text: #0D0F14;
+  --plate-custom: #A78BFA;
+  --plate-custom-text: #0D0F14;
+
+  /* Shadows & Glows */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.02);
+  --shadow-sheet: 0 -10px 32px rgba(0, 0, 0, 0.55);
+  --glow-primary: 0 0 20px rgba(163, 230, 53, 0.18);
+  --glow-pr: 0 0 16px rgba(163, 230, 53, 0.26);
+}
+
+[data-theme="light"],
+.light {
+  color-scheme: light;
+
+  /* Core Surfaces */
+  --bg-canvas: #F4F6F9;
+  --bg-outer-desktop: #E2E8F0;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #EEF2F6;
+  --bg-surface-hover: #E2E8F0;
+  --bg-overlay: rgba(15, 23, 42, 0.45);
+
+  /* Borders */
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  /* Typography */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  /* Brand & Accents (WCAG AA+ Verified) */
+  --accent-primary-fill: #A3E635;
+  --accent-primary-hover: #84CC16;
+  --accent-primary-text: #4D7C0F;
+  --accent-primary-soft: rgba(132, 204, 22, 0.16);
+  --text-on-accent: #0F172A;
+
+  --accent-secondary: #0284C7;
+  --accent-secondary-soft: rgba(2, 132, 199, 0.12);
+
+  --accent-teal: #0D9488;
+  --accent-teal-soft: rgba(13, 148, 136, 0.12);
+
+  /* Semantic */
+  --semantic-pr: #CA8A04;
+  --semantic-pr-soft: rgba(202, 138, 4, 0.14);
+  --semantic-danger: #E11D48;
+  --semantic-danger-soft: rgba(225, 29, 72, 0.12);
+
+  /* Progress Charts (Fix 4: high-contrast stroke on white) */
+  --chart-stroke: #65A30D;
+  --chart-fill-start: rgba(101, 163, 13, 0.22);
+  --chart-fill-end: rgba(101, 163, 13, 0.0);
+  --chart-grid: #E2E8F0;
+  --chart-tooltip-bg: #FFFFFF;
+
+  /* Dumbbell SVG & Plates */
+  --db-rod: #475569;
+  --db-rod-highlight: #64748B;
+  --db-knurl: #334155;
+  --db-collar: #64748B;
+  --db-collar-stroke: #334155;
+
+  --plate-2500: #84CC16;
+  --plate-2500-text: #0F172A;
+  --plate-2000: #0EA5E9;
+  --plate-2000-text: #FFFFFF;
+  --plate-1500: #F59E0B;
+  --plate-1500-text: #0F172A;
+  --plate-1250: #F43F5E;
+  --plate-1250-text: #FFFFFF;
+  --plate-custom: #8B5CF6;
+  --plate-custom-text: #FFFFFF;
+
+  /* Shadows & Glows */
+  --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --shadow-sheet: 0 -8px 28px rgba(15, 23, 42, 0.14);
+  --glow-primary: 0 4px 16px rgba(132, 204, 22, 0.28);
+  --glow-pr: 0 2px 12px rgba(101, 163, 13, 0.22);
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-outer-desktop);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  button,
+  [role="button"],
+  a,
+  input,
+  select {
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--accent-primary-text);
+    outline-offset: 2px;
+  }
+}
+
+/* Tabular Numerals Utility */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe-Area Helpers for Home Screen PWA */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Subtle horizontal scrollbar hiding for pill strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Micro-Animations */
+@keyframes plate-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px) scaleY(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes check-bounce {
+  0% {
+    transform: scale(0.86);
+  }
+  55% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pr-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+    box-shadow: var(--glow-pr);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sheet-slide-up {
+  from {
+    opacity: 0.6;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(-8px) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(72px) rotate(240deg) scale(0.7);
+  }
+}
+
+.animate-plate-in {
+  animation: plate-slide-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-check-bounce {
+  animation: check-bounce 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pr-pop {
+  animation: pr-pop 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-sheet-up {
+  animation: sheet-slide-up 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 160ms ease-out both;
+}
+
+.animate-confetti {
+  animation: confetti-fall 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
